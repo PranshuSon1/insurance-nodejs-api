@@ -3,6 +3,7 @@ const path = require('path');
 
 
 function parseFileInWorker(filePath, originalName) {
+  console.log("filePath, originalName :>> ", filePath, originalName);
 return new Promise((resolve, reject) => {
 const worker = new Worker(path.join(__dirname, '..', 'workers', 'fileParserWorker.js'), {
 workerData: { filePath, originalName }
